@@ -1,0 +1,174 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100svh;
+  text-rendering: optimizeSpeed;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+img,
+picture {
+  max-width: 100%;
+  display: block;
+  object-fit: cover;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* UTILITIES */
+.d-flex {
+  display: flex;
+}
+
+.d-grid {
+  display: grid;
+}
+
+.hidden {
+  display: none;
+}
+
+.flow-content > * + * {
+  margin-top: var(--spacer-100);
+}
+
+/* CUSTOM STYLE */
+
+:root {
+  /* soacing */
+
+  --spacer-100: 1rem;
+  --spacer-150: 1.5rem;
+  --spacer-200: 2rem;
+  --spacer-300: 3rem;
+
+  /* color */
+
+  --color-primary: hsl(206, 60%, 32%);
+  --color-secondary: hsl(63, 71%, 90%);
+}
+
+/* GENERAL STYLING */
+
+body {
+  position: relative;
+  font-family: sans-serif;
+  background-color: var(--color-primary);
+  justify-content: center;
+  align-items: center;
+}
+
+main {
+  position: relative;
+  grid-template-columns: repeat(2, min(35vw, 30rem));
+  grid-template-rows: max(45vh, 32rem);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.player {
+  background-color: #98d2c0;
+  padding: 5rem 8rem;
+  text-align: center;
+  gap: calc(var(--spacer-300) * 3);
+
+  &.active {
+    background-color: #4f959d;
+  }
+}
+
+.player__name {
+  font-size: 2rem;
+  color: var(--color-primary);
+}
+
+.player__held-score {
+  font-size: 3.5rem;
+  color: var(--color-primary);
+}
+
+.player__info {
+  color: var(--color-primary);
+  background-color: var(--color-secondary);
+  border-radius: 0.5rem;
+  padding: 1rem 2.5rem;
+}
+
+.player__current-score {
+  font-size: 2.5rem;
+}
+
+.game-controls {
+  position: absolute;
+  top: var(--spacer-200);
+  left: 50%;
+  translate: -50%;
+  gap: 5rem;
+}
+
+.dice-roll {
+  width: 100px;
+  aspect-ratio: 1;
+  margin-inline: auto;
+}
+
+.btn {
+  color: rgb(107, 104, 104);
+  background-color: var(--color-secondary);
+  outline: none;
+  border: none;
+  padding: 0.7em 1em;
+  border-radius: 25px;
+}
+
+.final-result {
+  font-size: var(--spacer-150);
+  color: var(--color-primary);
+  padding: var(--spacer-100) var(--spacer-300);
+  border-radius: 15px;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal {
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(8px);
+}
+
+.exit {
+  position: absolute;
+  right: 4%;
+  top: 4%;
+  padding: calc(var(--spacer-100) / 4) var(--spacer-100);
+}
